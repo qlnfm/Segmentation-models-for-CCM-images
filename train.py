@@ -152,5 +152,6 @@ class Trainer:
 
         avg_final_test_loss = final_test_loss / len(test_loader)
 
-        print(f"Final model loaded from 'best_model.pth'.")
+        print(f"Final model loaded from '{save_path}'.")
         print(f"Final performance on Test Set - Test Dice: {(1 - avg_final_test_loss):.4f}")
+        return avg_final_test_loss
