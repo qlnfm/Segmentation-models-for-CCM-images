@@ -22,9 +22,7 @@ def segment_an_ccm_image(image: np.ndarray, onnx_path: str) -> np.ndarray:
     input_name = ort_session.get_inputs()[0].name
     output_name = ort_session.get_outputs()[0].name
 
-    image_resized = cv2.resize(image, (384, 384))
-
-    input_tensor = image_resized.astype(np.float32) / 255.0
+    input_tensor = image.astype(np.float32) / 255.0
     input_tensor = np.expand_dims(input_tensor, axis=0)  # 添加批次维度
     input_tensor = np.expand_dims(input_tensor, axis=0)  # 添加通道维度
 
@@ -41,7 +39,7 @@ def segment_an_ccm_image(image: np.ndarray, onnx_path: str) -> np.ndarray:
 
 
 if __name__ == '__main__':
-    test_image_path = 'data/val/images/36clr (5).png'  # Please replace with your actual image path
+    test_image_path = 'data/t600/211.png'  # Please replace with your actual image path
     output_mask_path = 'segmentation_result.png'
     ONNX_PATH = 'ccm.onnx'
 

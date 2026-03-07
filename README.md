@@ -1,5 +1,9 @@
 # Segmentation models for CCM images
 
+## Update Log
+### 2026.3.7
+The exported ONNX format supports inference at any resolution.
+
 ## Quickly Start
 like `main.py`
 ```python
